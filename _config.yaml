@@ -1,18 +1,18 @@
 title: Life Meets Code
-description: Explaining programming topics in simple language, sharing developer experiences, and finding real-life implementations of DSA
-author: Life Meets Code
+tagline: Software engineering in the age of AI
+description: Videos, book reviews and projects by Elena, a software engineer figuring out how to stay relevant and keep getting better.
+url: https://lifemeetscode.nl
 email: contact@lifemeetscode.nl
 
-# Social Links
-youtube_url: https://youtube.com/@lifemeetscode
-instagram_url: https://instagram.com/simpikkle
+youtube_url: https://www.youtube.com/@lifemeetscode
+patreon_url: https://www.patreon.com/cw/LifeMeetsCode
+substack_url: https://lifemeetscode.substack.com
+instagram_url: https://www.instagram.com/simpikkle/
+linkedin_url: https://www.linkedin.com/in/elenadegraaf/
 github_url: https://github.com/simpikkle
+cv_url: https://github.com/simpikkle/simpikkle/blob/main/CV.md
 
-# Brand Colors
-primary_color: "#017361"
-secondary_color: "#f8f35e"
-
-# Build settings
-markdown: kramdown
 plugins:
   - jekyll-seo-tag
+
+exclude: [scripts, README.md, Gemfile, Gemfile.lock, vendor]

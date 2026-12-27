@@ -1,0 +1,9 @@
+<svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
+{%- case include.name -%}
+{%- when "keyboard" -%}<rect x="3" y="12" width="42" height="24" rx="5"/><path d="M11 20h2M19 20h2M27 20h2M35 20h2M15 28h18"/>
+{%- when "monitor" -%}<rect x="3" y="8" width="42" height="25" rx="4"/><path d="M24 33v8M15 41h18"/>
+{%- when "tablet" -%}<rect x="9" y="4" width="30" height="40" rx="4"/><path d="M16 14h16M16 22h16M16 30h9"/>
+{%- when "lens" -%}<circle cx="24" cy="24" r="19"/><circle cx="24" cy="24" r="11"/><path d="M19 22a6 6 0 015-4"/>
+{%- else -%}<path d="M5 15h9l4-6h12l4 6h9v25H5z"/><circle cx="24" cy="27" r="8"/>
+{%- endcase -%}
+</svg>

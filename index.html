@@ -1,197 +1,158 @@
 ---
-layout: default
 ---
-
+{%- assign feeds = site.data.feeds -%}
+{%- assign latest = feeds.latest -%}
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="{{ site.description }}" />
-    <title>{{ site.title }}</title>
-    <link rel="stylesheet" href="assets/css/style.css" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-  </head>
-  <body>
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-content">
-        <div class="logo-container">
-          <div class="logo-circle">
-            <span class="logo-text">LMC</span>
-          </div>
-        </div>
-        <h1 class="site-title">Life Meets Code</h1>
-        <p class="tagline">Programming made simple</p>
-        <p class="subtitle">
-          Programming • Developer Life • Data Structures & Algorithms
-        </p>
-        <div class="cta-buttons">
-          <a
-            href="{{ site.youtube_url }}"
-            target="_blank"
-            class="btn btn-primary"
-          >
-            <i class="fab fa-youtube"></i> Visit My Channel
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <meta property="og:image" content="{{ latest.image | escape }}">
+  <link rel="icon" href="{{ '/assets/images/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <noscript><style>.panel[hidden] { display: block }</style></noscript>
+</head>
+<body>
+<header class="wrap site-header">
+  <a class="logo" href="#top">{{ site.title }}</a>
+  <nav aria-label="Main">
+    <a href="#topics">Topics</a>
+    <a href="#books">Book reviews</a>
+    <a href="#projects">Projects</a>
+    <a class="btn btn-dark" href="#work">Work with me</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="wrap hero">
+    <a class="featured" href="https://www.youtube.com/watch?v={{ latest.id }}">
+      <span class="featured-media">
+        <img class="thumb" src="{{ latest.image | escape }}" alt="" fetchpriority="high">
+        <svg class="play" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42"/><path d="M34 27l26 15-26 15z"/></svg>
+      </span>
+      <span class="featured-caption">
+        <strong>{{ latest.title | escape }}</strong>
+        <span class="cta">Watch on YouTube</span>
+      </span>
+    </a>
+    <div class="intro">
+      <h1>Software engineering in the age of AI</h1>
+      <p class="muted">Hi, I'm Elena. I've been working as a software engineer for the last 10+ years. I explore the challenges of staying relevant while AI is transforming the industry, becoming a better engineer and making custom software without dropping the quality.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href="{{ site.youtube_url }}">YouTube</a>
+        <a class="btn btn-outline" href="{{ site.patreon_url }}">Join my Patreon</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" class="band grey" aria-label="Videos by topic">
+    <div class="wrap">
+      <div class="tabs">
+        {%- for playlist in site.data.playlists %}
+        <button type="button" aria-controls="panel-{{ forloop.index }}" aria-pressed="{{ forloop.first }}">{{ playlist.name | escape }}</button>
+        {%- endfor %}
+      </div>
+      {%- for playlist in site.data.playlists %}
+      <div class="panel" id="panel-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>
+        <div class="videos">
+          {%- assign videos = feeds.playlists[playlist.id] | where_exp: "v", "v.id != latest.id" -%}
+          {%- for video in videos limit: 4 %}
+          <a href="https://www.youtube.com/watch?v={{ video.id }}">
+            <img class="thumb" src="https://i.ytimg.com/vi/{{ video.id }}/hqdefault.jpg" alt="" loading="lazy">
+            <span>{{ video.title | escape }}</span>
           </a>
-          <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          {%- endfor %}
+        </div>
+        <a class="cta underlined" href="https://www.youtube.com/playlist?list={{ playlist.id }}">See the whole playlist</a>
+      </div>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section id="books" class="band">
+    <div class="wrap">
+      <h2>Book reviews</h2>
+      <div class="reviews">
+        {% include card.html item=site.data.reviews.first class="card-large" %}
+        <div class="review-list">
+          {%- for review in site.data.reviews offset: 1 %}
+          {% include card.html item=review class="card-row" %}
+          {%- endfor %}
         </div>
       </div>
-      <div class="hero-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-      </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- About Section -->
-    <section id="about" class="about-section">
-      <div class="container">
-        <h2 class="section-title">Hi, I'm Behind Life Meets Code! 👋</h2>
-        <div class="about-content">
-          <div class="about-text">
-            <p class="intro-text">
-              I'm a software engineer on a mission to demystify programming and
-              make it accessible to everyone.
-            </p>
-            <p>
-              I am trying to make programming make sense, both by sharing the
-              lessons I've learned with fellow developers, and by translating
-              programming concepts for normal people. And sharing some life
-              behind the scenes, of course. Whether you're a beginner taking
-              your first steps into coding or an experienced developer looking
-              to strengthen your fundamentals, there's something here for you.
-            </p>
-            <div class="highlights">
-              <div class="highlight-item">
-                <i class="fas fa-code"></i>
-                <h3>Simple Explanations</h3>
-                <p>Complex topics broken down into understandable concepts</p>
-              </div>
-              <div class="highlight-item">
-                <i class="fas fa-laptop-code"></i>
-                <h3>Real Experiences</h3>
-                <p>Sharing my journey and lessons learned as a developer</p>
-              </div>
-              <div class="highlight-item">
-                <i class="fas fa-project-diagram"></i>
-                <h3>Practical DSA & Tech</h3>
-                <p>
-                  Real-world implementations of data structures and algorithms
-                </p>
-              </div>
-            </div>
+  <section id="projects" class="band grey">
+    <div class="wrap">
+      <h2>What I've been building</h2>
+      <div class="projects">
+        {%- for project in site.data.projects %}
+        {% include card.html item=project %}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section id="newsletter" class="band with-cat">
+    <div class="wrap split">
+      <div class="letter-wrap">
+        {% include cat.html %}
+        <div class="letter">
+          <h2>The newsletter</h2>
+          <div class="issues">
+            {%- for issue in feeds.newsletter %}
+            <a href="{{ issue.url | escape }}"><strong>{{ issue.title | escape }}</strong><span>{{ issue.text | escape }}</span></a>
+            {%- endfor %}
           </div>
+          <a class="btn btn-butter" href="{{ site.substack_url }}">Read it on Substack</a>
         </div>
       </div>
-    </section>
+      <div class="desk">
+        <h2>What's on my desk</h2>
+        <ul>
+          {%- for thing in site.data.gear %}
+          <li><a href="{{ thing.url | escape }}">{% include icon.html name=thing.icon %}<span><strong>{{ thing.name | escape }}</strong><small>{{ thing.note | escape }}</small></span></a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </section>
 
-    <!-- Featured Video Section -->
-    <section id="featured" class="featured-section">
-      <div class="container">
-        <h2 class="section-title">Featured Video</h2>
-        <div class="featured-content">
-          <div class="video-wrapper">
-            <!-- Replace VIDEO_ID with your actual YouTube video ID -->
-            <iframe
-              src="https://www.youtube.com/embed/7FrDEqNnERs"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-            >
-            </iframe>
-          </div>
-          <div class="video-description">
-            <h3>
-              Graphs: The data structure you need when you're lost in the forest
-            </h3>
-            <p>
-              Graphs are one of the most powerful data structures in computer
-              science — from finding the shortest path in a forest to modeling
-              social networks, road maps, or even course prerequisites. In this
-              video, we’ll explore what graphs are, how they’re represented in
-              code, and the algorithms that make them so useful. In this video
-              we dive into what graphs are, how nodes and edges define them, and
-              how different types of graphs like directed, undirected, or
-              weighted graphs appear in real life. We also look at common ways
-              to represent graphs in code, from adjacency lists and adjacency
-              matrices to classes with metadata.
-            </p>
-            <div class="video-tags">
-              <span class="tag">Data Structures</span>
-              <span class="tag">Graphs</span>
-              <span class="tag">Explained easy</span>
-            </div>
-          </div>
+  <section id="work" class="band work">
+    <div class="wrap">
+      <div class="work-head">
+        <h2>Want to work together?</h2>
+        <div class="actions">
+          <a class="btn btn-accent" href="mailto:{{ site.email }}">Email me</a>
+          <a class="btn btn-ghost" href="{{ site.cv_url }}">See my CV</a>
         </div>
       </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-      <div class="container">
-        <h2 class="section-title">Let's Connect</h2>
-        <p class="contact-intro">
-          Interested in collaborations, partnerships, or have a topic you'd like
-          me to cover? I'd love to hear from you!
-        </p>
-        <div class="contact-content">
-          <div class="contact-card">
-            <i class="fas fa-envelope"></i>
-            <h3>Email Me</h3>
-            <a href="mailto:{{ site.email }}" class="contact-link"
-              >{{ site.email }}</a
-            >
-            <p>For partnerships, collaborations, or content requests</p>
-          </div>
-          <div class="social-links">
-            <h3>Follow Along</h3>
-            <div class="social-icons">
-              <a
-                href="{{ site.youtube_url }}"
-                target="_blank"
-                class="social-icon youtube"
-                aria-label="YouTube"
-              >
-                <i class="fab fa-youtube"></i>
-              </a>
-              <a
-                href="{{ site.instagram_url }}"
-                target="_blank"
-                class="social-icon instagram"
-                aria-label="Instagram"
-              >
-                <i class="fab fa-instagram"></i>
-              </a>
-              <a
-                href="{{ site.github_url }}"
-                target="_blank"
-                class="social-icon github"
-                aria-label="GitHub"
-              >
-                <i class="fab fa-github"></i>
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="services">
+        <div><h3>Custom software</h3><p>Small businesses should pay small invoices, even for custom software. Let's explore how we can use AI to keep your costs low.</p></div>
+        <div><h3>Sharing experience</h3><p>Email me if you want to discuss your project, career, or dealing with being a software engineer when AI is taking over.</p></div>
+        <div><h3>Talks and workshops</h3><p>Email me at <a href="mailto:{{ site.email }}">{{ site.email }}</a> if you want to bring me from the screen to a real stage.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
+</main>
 
-    <!-- Footer -->
-    <footer class="footer">
-      <div class="container">
-        <p>
-          &copy; 2025 Life Meets Code. Built with
-          <i class="fas fa-heart"></i> and Jekyll
-        </p>
-      </div>
-    </footer>
-  </body>
+<footer class="grey">
+  <div class="wrap">
+    <span>© Life Meets Code. All links are affiliate where possible.</span>
+    <nav aria-label="Social">
+      <a href="{{ site.youtube_url }}">YouTube</a>
+      <a href="{{ site.patreon_url }}">Patreon</a>
+      <a href="{{ site.instagram_url }}">Instagram</a>
+      <a href="{{ site.linkedin_url }}">LinkedIn</a>
+      <a href="{{ site.github_url }}">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
 </html>

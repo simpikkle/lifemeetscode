@@ -1,0 +1,16 @@
+{%- comment -%} item: entry from reviews.yml or projects.yml. class: extra class. heading: h3 size class. {%- endcomment -%}
+{%- assign item = include.item -%}
+{%- if item.video -%}
+  {%- assign href = "https://www.youtube.com/watch?v=" | append: item.video -%}
+  {%- assign thumb = "https://i.ytimg.com/vi/" | append: item.video | append: "/hqdefault.jpg" -%}
+{%- endif -%}
+{%- assign href = item.url | default: href -%}
+{%- assign thumb = item.image | default: thumb -%}
+<a class="card {{ include.class }}" href="{{ href | escape }}">
+  <img class="thumb" src="{{ thumb | relative_url }}" alt="" loading="lazy">
+  <span class="card-body">
+    <h3>{{ item.title | escape }}</h3>
+    {% if item.text %}<span class="muted">{{ item.text | escape }}</span>{% endif %}
+    <span class="cta">{{ item.cta | default: "Read more" | escape }}</span>
+  </span>
+</a>

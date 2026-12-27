@@ -1,0 +1,51 @@
+name: Update and publish site
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 8 * * *" # every day at 8:00
+      timezone: Europe/Amsterdam
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch latest videos and newsletter
+        run: node scripts/update-feeds.mjs
+
+      - name: Save the feeds if they changed
+        run: |
+          git diff --quiet _data/feeds.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update videos and newsletter" _data/feeds.json
+          git push
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: true
+
+      - run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5

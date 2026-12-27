@@ -1,0 +1,14 @@
+# "What I've been building". Same fields as reviews.yml, plus `text`.
+- title: Shorti
+  text: My first mobile app, built in public. The first episode shows how hard it really is.
+  video: yOcnNIn9yB4
+  cta: Watch episode 1
+- title: MCP apps
+  text: Your own small apps, showing up right inside an AI chat. It takes 15 minutes.
+  url: https://lifemeetscode.substack.com/p/mcp-apps-quickstart
+  image: /assets/images/mcp-apps.png
+  cta: Read the guide
+- title: The pet project experiment
+  text: What happened when I stopped abandoning my side projects.
+  video: V4NY4H2znMA
+  cta: Watch the video

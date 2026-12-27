@@ -1,0 +1,162 @@
+{
+  "month": "2026-12",
+  "latest": {
+    "id": "ZAtBaF6ibkY",
+    "title": "I promised to read 10 tech books in 2026 (RATED)",
+    "image": "https://i.ytimg.com/vi/ZAtBaF6ibkY/maxresdefault.jpg"
+  },
+  "newsletter": [
+    {
+      "title": "How has your AI usage change over the past year? November 2026 LMC",
+      "text": "If you look back at, say, the beginning of the year, how did you views of using AI changed?",
+      "url": "https://lifemeetscode.substack.com/p/how-has-your-ai-usage-change-over"
+    },
+    {
+      "title": "A little bit different this time - July 2026 LMC Newsletter",
+      "text": "Less AI, more dragons, and summer-summer-summer",
+      "url": "https://lifemeetscode.substack.com/p/a-little-bit-different-this-time"
+    },
+    {
+      "title": "The heat and the chaos - June 2026 LMC Newsletter",
+      "text": "Are bigger models better for coding? Are hallucinations disappearing?",
+      "url": "https://lifemeetscode.substack.com/p/the-heat-and-the-chaos-june-2026"
+    }
+  ],
+  "playlists": {
+    "PLo8RppBwB_tNecMj5KfgQHc-wN-YDbtae": [
+      {
+        "id": "KKIs6qfoXvE",
+        "title": "Maybe I'm just not agent-pilled enough",
+        "date": "2026-11-25"
+      },
+      {
+        "id": "x8ktQMoZc90",
+        "title": "What do you build when AI can build everything?",
+        "date": "2026-10-28"
+      },
+      {
+        "id": "lgZaG-7lVrA",
+        "title": "I went to an AI conference so you don't have to",
+        "date": "2026-10-03"
+      },
+      {
+        "id": "UgH_Y7Ve_E8",
+        "title": "Is this the best way to use Claude Code? (Spoiler: No)",
+        "date": "2026-07-23"
+      },
+      {
+        "id": "xL4-MD2cufg",
+        "title": "Don't just prompt AI: A better approach to coding",
+        "date": "2026-07-15"
+      }
+    ],
+    "PLo8RppBwB_tMapZYdxmI6a_h6QzmlMZSK": [
+      {
+        "id": "JGyXILGDM7Y",
+        "title": "Biggest career mistake you are probably making right now",
+        "date": "2026-04-29"
+      },
+      {
+        "id": "3FhDEz818vM",
+        "title": "10 lessons from 10 years in software engineering (podcast style)",
+        "date": "2026-04-15"
+      },
+      {
+        "id": "nzSQ-eUk0I4",
+        "title": "The reason you will never be as good as you think",
+        "date": "2026-04-08"
+      },
+      {
+        "id": "IcdNTkCnKCk",
+        "title": "These skills will make you irreplaceable (by AI)",
+        "date": "2026-02-04"
+      },
+      {
+        "id": "PW3hfak1U0Y",
+        "title": "Why I am still bad at LeetCode (as an experienced engineer)",
+        "date": "2025-10-29"
+      }
+    ],
+    "PLo8RppBwB_tMFdy5hoGe6NGFhJ3BJipgS": [
+      {
+        "id": "slzlHV_DqKM",
+        "title": "The problem MCP actually solves (for developers)",
+        "date": "2026-07-08"
+      },
+      {
+        "id": "3qQRcoh_uDw",
+        "title": "I didn't expect AI to convert me to vim - here's what happened",
+        "date": "2026-05-27"
+      },
+      {
+        "id": "cQU8tloPbk8",
+        "title": "Why do we need developers when all you need is a prompt?",
+        "date": "2026-04-01"
+      },
+      {
+        "id": "XNqm9uwGNec",
+        "title": "One algorithm you should learn first",
+        "date": "2026-01-07"
+      },
+      {
+        "id": "4jX7mck32LY",
+        "title": "Data structures you need when you are overwhelmed",
+        "date": "2025-10-08"
+      }
+    ],
+    "PLo8RppBwB_tNb9fC_TUsupZTk3glXcFtu": [
+      {
+        "id": "hMQrUNhHwmI",
+        "title": "What happens if you say yes to EVERYTHING for a year",
+        "date": "2026-12-03"
+      },
+      {
+        "id": "0woa9CHr3Go",
+        "title": "[Life update] We bought a new house!",
+        "date": "2026-10-15"
+      },
+      {
+        "id": "4gOmjko8Dww",
+        "title": "Your biggest obstacle to becoming a great developer",
+        "date": "2026-07-01"
+      },
+      {
+        "id": "9Zbi3pD7EBs",
+        "title": "To every developer feeling lost in the AI chaos",
+        "date": "2026-06-10"
+      },
+      {
+        "id": "_Ih3ENQ4BH4",
+        "title": "I made a video every week for a year (while working 9-5 as a software engineer)",
+        "date": "2026-05-06"
+      }
+    ],
+    "PLo8RppBwB_tP5FpfClUAsEMeBRJmgc6r8": [
+      {
+        "id": "78lhUJwFxiM",
+        "title": "Every developer worst fear RANKED (Halloween edition)",
+        "date": "2025-10-22"
+      },
+      {
+        "id": "lA_Yjvuu57g",
+        "title": "Reacting to dev memes (waaay too relatable)",
+        "date": "2025-10-01"
+      },
+      {
+        "id": "FvH669ADgYY",
+        "title": "r/learnprogramming Choosing a programming language, is recursion even used?",
+        "date": "2025-08-20"
+      },
+      {
+        "id": "ZQhCsLkirpw",
+        "title": "Is Java still alive? Are we wasting time on interview prep?  | Dev reacts to Reddit",
+        "date": "2025-07-02"
+      },
+      {
+        "id": "4wLAsHBt7N4",
+        "title": "ChatGPT asks: spinning the wheel of controversial programming questions",
+        "date": "2025-05-08"
+      }
+    ]
+  }
+}

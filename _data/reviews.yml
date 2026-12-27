@@ -1,0 +1,16 @@
+# Book reviews. The first one is shown large.
+# For a video: set `video` (the part after "v=") and the link and picture are filled in.
+# For anything else (Patreon, Substack): set `url` and `image`.
+- title: Start With Why, and who should really read it
+  video: 2PUr6dOP3xw
+  image: https://i.ytimg.com/vi/2PUr6dOP3xw/maxresdefault.jpg
+  cta: Watch the review
+- title: The ten tech books on my list, and why I chose them
+  video: fjVUOR9fY24
+  cta: Watch the video
+- title: Are technical books outdated and too long?
+  video: _ah8d4unGTk
+  cta: Watch the video
+- title: Which books are worth finishing?
+  video: D_l6OZFk-jg
+  cta: Watch the video
