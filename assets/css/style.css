@@ -19,8 +19,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 h1, h2, h3, .logo { margin: 0; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
 h1 { font-size: clamp(40px, 4.5vw, 66px); line-height: 1; }
-h2 { font-size: clamp(32px, 3.8vw, 54px); line-height: 1.04; }
-h3 { font-size: 26px; line-height: 1.15; letter-spacing: -.025em; }
+h2 { font-size: clamp(38px, 5vw, 72px); line-height: 1; }
+h3 { font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
 p { margin: 0; }
 
 .wrap { max-width: 1320px; margin-inline: auto; padding-inline: 32px; }
@@ -65,26 +65,27 @@ p { margin: 0; }
 
 .card { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .card-body { display: grid; gap: 8px; }
-#books h2, #projects h2 { margin-bottom: 32px; }
+#books h2, #projects h2 { margin-bottom: clamp(32px, 3.6vw, 52px); }
+#books h2::before, #projects h2::before { content: ""; display: block; width: 56px; height: 6px; margin-bottom: 22px; border-radius: 3px; background: var(--accent); }
 .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 36px 28px; }
 .reviews { display: flex; flex-wrap: wrap; gap: 32px 48px; }
 .reviews > * { flex: 1 1 440px; min-width: 0; }
-.card-large h3 { font-size: clamp(26px, 2.6vw, 36px); line-height: 1.12; }
+.card-large h3 { font-size: clamp(21px, 1.9vw, 26px); }
 .review-list { border-bottom: 1px solid var(--line); }
 .card-row { flex-direction: row; gap: 24px; align-items: center; padding: 20px 0; border-top: 1px solid var(--line); }
 .card-row .thumb { flex: 0 0 clamp(120px, 34%, 200px); width: auto; min-width: 0; border-radius: 8px; }
-.card-row h3 { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.2; }
+.card-row h3 { font-size: clamp(18px, 1.5vw, 21px); }
 .card-row .card-body { gap: 4px; }
 
 .with-cat { padding-top: clamp(112px, 10vw, 150px); }
 .split { display: flex; flex-wrap: wrap; gap: 28px; }
 .letter-wrap { flex: 3 1 460px; min-width: 0; position: relative; display: flex; }
 .letter { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: clamp(26px, 3vw, 44px); border-radius: var(--radius); background: var(--teal); color: #fff; }
-.letter h2 { font-size: clamp(28px, 2.8vw, 40px); line-height: 1.12; }
+.letter h2 { font-size: clamp(34px, 3.6vw, 52px); line-height: 1.05; }
 .letter .btn { margin-top: auto; }
 .issues { width: 100%; }
 .issues a { display: grid; gap: 3px; padding: 17px 0; border-top: 1px solid #4b8389; }
-.issues strong { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+.issues strong { font-size: 19px; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; text-wrap: balance; }
 .issues span { color: #cbe3e1; font-size: 16px; line-height: 1.5; }
 .issues a:hover strong { text-decoration: underline; text-underline-offset: 4px; }
 .cat { position: absolute; right: 44px; bottom: calc(100% - 1px); width: 170px; padding: 0; border: 0; background: none; }
@@ -93,7 +94,8 @@ p { margin: 0; }
 .cat[aria-pressed="true"] .awake { opacity: 1; }
 
 .desk { flex: 2 1 320px; min-width: 0; padding: clamp(26px, 3vw, 40px); border-radius: var(--radius); background: var(--grey); }
-.desk h2 { margin-bottom: 14px; font-size: 30px; line-height: 1.1; }
+.desk h2 { margin-bottom: 18px; font-size: clamp(30px, 2.6vw, 38px); line-height: 1.05; }
+.desk strong { font-weight: 600; }
 .desk ul { margin: 0; padding: 0; list-style: none; }
 .desk a { display: flex; gap: 14px; align-items: center; padding: 11px 0; line-height: 1.35; }
 .desk small { display: block; color: var(--muted); font-size: 16px; }
@@ -102,9 +104,9 @@ p { margin: 0; }
 
 .work { background: var(--ink); color: #fff; }
 .work-head { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-end; justify-content: space-between; margin-bottom: 44px; }
-.work-head h2 { flex: 1 1 440px; min-width: 0; font-size: clamp(38px, 5vw, 72px); line-height: 1; }
+.work-head h2 { flex: 1 1 440px; min-width: 0; }
 .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 40px; }
-.services h3 { margin-bottom: 8px; font-size: 23px; line-height: 1.2; }
+.services h3 { margin-bottom: 8px; }
 .services p { color: #c9cbd3; }
 .services a { color: #fff; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
 
