@@ -7,6 +7,11 @@
   },
   "newsletter": [
     {
+      "title": "2026 recap - December 2026 LMC Newsletter",
+      "text": "Wow, now that&#8217;s been A YEAR.",
+      "url": "https://lifemeetscode.substack.com/p/2026-recap-december-2026-lmc-newsletter"
+    },
+    {
       "title": "How has your AI usage change over the past year? November 2026 LMC",
       "text": "If you look back at, say, the beginning of the year, how did you views of using AI changed?",
       "url": "https://lifemeetscode.substack.com/p/how-has-your-ai-usage-change-over"
@@ -15,11 +20,6 @@
       "title": "A little bit different this time - July 2026 LMC Newsletter",
       "text": "Less AI, more dragons, and summer-summer-summer",
       "url": "https://lifemeetscode.substack.com/p/a-little-bit-different-this-time"
-    },
-    {
-      "title": "The heat and the chaos - June 2026 LMC Newsletter",
-      "text": "Are bigger models better for coding? Are hallucinations disappearing?",
-      "url": "https://lifemeetscode.substack.com/p/the-heat-and-the-chaos-june-2026"
     }
   ],
   "playlists": {
